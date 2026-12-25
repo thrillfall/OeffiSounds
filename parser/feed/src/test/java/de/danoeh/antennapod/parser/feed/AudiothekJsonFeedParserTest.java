@@ -143,4 +143,33 @@ public class AudiothekJsonFeedParserTest {
         //noinspection ResultOfMethodCallIgnored
         tmp.delete();
     }
+
+    @Test
+    public void parseFeed_unpublishedFutureItem_isSkipped() throws Exception {
+        String audios = "\"audios\":[{\"url\":\"https://example.com/audio.mp3\"}]";
+        String future = "\"publicationStartDateAndTime\":\"2999-12-31T00:03:21+01:00\",";
+        String past = "\"publicationStartDateAndTime\":\"2020-12-31T00:03:21+01:00\",";
+        String json = "{\"data\":{\"programSet\":{\"title\":\"Test\",\"items\":{\"nodes\":["
+                + "{\"id\":\"1\",\"title\":\"Future unpublished\"," + future + "\"isPublished\":false," + audios + "},"
+                + "{\"id\":\"2\",\"title\":\"Future published\"," + future + "\"isPublished\":true," + audios + "},"
+                + "{\"id\":\"3\",\"title\":\"Past unpublished\"," + past + "\"isPublished\":false," + audios + "}"
+                + "]}}}}";
+
+        File tmp = File.createTempFile("audiothek", ".json");
+        try (OutputStreamWriter w = new OutputStreamWriter(new FileOutputStream(tmp), StandardCharsets.UTF_8)) {
+            w.write(json);
+        }
+
+        Feed feed = new Feed("https://api.ardaudiothek.de/programsets/1", null);
+        feed.setLocalFileUrl(tmp.getAbsolutePath());
+
+        FeedHandlerResult result = new FeedHandler().parseFeed(feed);
+
+        assertEquals(2, result.feed.getItems().size());
+        assertEquals("Future published", result.feed.getItems().get(0).getTitle());
+        assertEquals("Past unpublished", result.feed.getItems().get(1).getTitle());
+
+        //noinspection ResultOfMethodCallIgnored
+        tmp.delete();
+    }
 }

@@ -92,6 +92,9 @@ class AudiothekJsonFeedParser {
                 String publicationDate = node.optString("publicationStartDateAndTime", null);
                 if (!TextUtils.isEmpty(publicationDate)) {
                     item.setPubDate(DateUtils.parseOrNullIfFuture(publicationDate));
+                    if (item.getPubDate() == null && !node.optBoolean("isPublished", true)) {
+                        continue;
+                    }
                 }
 
                 String identifier = node.optString("publicationId", null);

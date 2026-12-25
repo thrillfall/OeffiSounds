@@ -79,7 +79,7 @@ public class DownloadRequestBuilder {
     private static final String GRAPHQL_QUERY = "query($id:ID!){programSet(id:$id)"
             + "{id title synopsis sharingUrl image{url url1X1}"
             + " items(orderBy:PUBLISH_DATE_DESC,first:200)"
-            + "{nodes{id title synopsis description publicationStartDateAndTime duration"
+            + "{nodes{id title synopsis description publicationStartDateAndTime isPublished duration"
             + " sharingUrl image{url url1X1} audios{url downloadUrl}}}}}";
 
     private static String ensureAudiothekLimit(String url) {
