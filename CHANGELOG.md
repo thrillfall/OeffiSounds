@@ -2,6 +2,11 @@
 
 All notable changes to Öffi Sounds are documented here.
 
+## [2.11.3] - 2026-12-25
+
+### Fixed
+- ARD Sounds: episodes that are scheduled but not published yet (e.g. "Sherlock Holmes: Die sechs Napoleons" in "Kult! – Klassiker der Weltliteratur") were listed although their audio was often not available yet. They now show up once ARD publishes them
+
 ## [2.11.2] - 2026-11-13
 
 ### Fixed

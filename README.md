@@ -28,11 +28,15 @@ It focuses on discovering and listening to content from German public radio via 
 APK releases are published on GitHub:
 https://github.com/thrillfall/OeffiSounds/releases
 
-### Latest Release (2.11.2)
+### Latest Release (2.11.3)
 
-- Fix: podcasts listed with an `http://` address (e.g. many RTVE programmes) can be opened, subscribed to and played again — all `http://` requests are now upgraded to `https://`
+- Fix: ARD Sounds episodes that are scheduled but not published yet are no longer listed as unplayable entries — they show up once ARD publishes them
 
 ### Previous Releases
+
+#### 2.11.2
+
+- Fix: podcasts listed with an `http://` address (e.g. many RTVE programmes) can be opened, subscribed to and played again — all `http://` requests are now upgraded to `https://`
 
 #### 2.11.1
 

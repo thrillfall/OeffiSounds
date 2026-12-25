@@ -19,8 +19,8 @@ android {
     defaultConfig {
         applicationId "de.oeffisounds.app"
         // Version code: simple incrementing integer, bump per release
-        versionCode 45
-        versionName "2.11.2"
+        versionCode 46
+        versionName "2.11.3"
     }
 
     signingConfigs {
